@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pelatihan SPMI untuk Sekolah Pengimbasan</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f1f5f7;--sf:#fff;--tx:#12263a;--mu:#51657a;--ac:#0f7b6c;--ac2:#f2b705;--ln:#d5dee5;--ok:#1b7f45;--no:#b3261e;--okb:#e3f4ea;--nob:#fbe6e4;--on:#fff;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1a26;--sf:#162637;--tx:#e8eef4;--mu:#9db1c4;--ac:#3fc3ad;--ac2:#f2b705;--ln:#2a3d50;--ok:#6fd49a;--no:#ff8f86;--okb:#12362a;--nob:#3b1d1b;--on:#0e1a26;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1a26;--sf:#162637;--tx:#e8eef4;--mu:#9db1c4;--ac:#3fc3ad;--ac2:#f2b705;--ln:#2a3d50;--ok:#6fd49a;--no:#ff8f86;--okb:#12362a;--nob:#3b1d1b;--on:#0e1a26;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 "Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+header{background:var(--tx);color:var(--bg);padding:32px 20px 24px}
+:root[data-theme="dark"] header,:root:not([data-theme="light"]) header{}
+.w{max-width:880px;margin:0 auto}
+h1{font-size:clamp(1.6rem,5vw,2.4rem);line-height:1.15;margin:0 0 8px;font-weight:800;letter-spacing:-.02em}
+header p{margin:0;max-width:60ch;opacity:.85}
+nav{position:sticky;top:env(safe-area-inset-top,0px);background:var(--sf);border-bottom:1px solid var(--ln);z-index:5;overflow-x:auto}
+nav .w{display:flex;gap:4px;padding:0 12px}
+nav button{background:none;border:0;border-bottom:3px solid transparent;color:var(--mu);font:inherit;font-weight:700;padding:12px 12px;cursor:pointer;white-space:nowrap}
+nav button[aria-selected=true]{color:var(--ac);border-color:var(--ac2)}
+button:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid var(--ac2);outline-offset:2px}
+main{padding:24px 16px 64px}
+section{display:none}section.on{display:block}
+h2{font-size:1.4rem;margin:0 0 12px;letter-spacing:-.01em}
+h3{font-size:1.05rem;margin:20px 0 6px}
+.card{background:var(--sf);border:1px solid var(--ln);border-radius:10px;padding:16px 18px;margin:12px 0}
+.mu{color:var(--mu)}
+ul{padding-left:1.2em;margin:6px 0}
+li{margin:3px 0}
+.btn{background:var(--ac);color:var(--on);border:0;border-radius:8px;padding:10px 16px;font:inherit;font-weight:700;cursor:pointer}
+.btn.ghost{background:none;color:var(--ac);border:2px solid var(--ac)}
+.agenda label{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--ln);cursor:pointer}
+.agenda label:last-child{border:0}
+.agenda input{margin-top:6px;width:18px;height:18px;accent-color:var(--ac)}
+.agenda input:checked+span{opacity:.55;text-decoration:line-through}
+.bar{height:8px;background:var(--ln);border-radius:4px;overflow:hidden;margin:8px 0}
+.bar i{display:block;height:100%;background:var(--ac);width:0;transition:width .3s}
+.cyc{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin:12px 0}
+.cyc button{background:var(--sf);border:2px solid var(--ln);border-radius:10px;padding:12px 10px;font:inherit;color:var(--tx);cursor:pointer;text-align:left;font-weight:700}
+.cyc button small{display:block;font-weight:400;color:var(--mu)}
+.cyc button[aria-pressed=true]{border-color:var(--ac);background:var(--ac);color:var(--on)}
+.cyc button[aria-pressed=true] small{color:var(--on);opacity:.85}
+.tag{display:inline-block;background:var(--ac2);color:#12263a;border-radius:6px;padding:2px 8px;font-size:.85rem;font-weight:700}
+.q .opt{display:block;width:100%;text-align:left;background:var(--sf);border:2px solid var(--ln);border-radius:8px;padding:10px 12px;margin:6px 0;font:inherit;color:var(--tx);cursor:pointer}
+.q .opt.ok{border-color:var(--ok);background:var(--okb)}
+.q .opt.no{border-color:var(--no);background:var(--nob)}
+.fb{margin:6px 0 0;font-size:.95rem;color:var(--mu)}
+label.f{display:block;font-weight:700;font-size:.95rem;margin:12px 0 4px}
+textarea{width:100%;min-height:72px;border:1px solid var(--ln);border-radius:8px;padding:10px;font:inherit;background:var(--bg);color:var(--tx);resize:vertical}
+.sub{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.sub button{background:var(--sf);border:1px solid var(--ln);border-radius:20px;padding:6px 14px;font:inherit;font-weight:700;color:var(--tx);cursor:pointer}
+.sub button[aria-pressed=true]{background:var(--tx);color:var(--bg)}
+.row{border:1px dashed var(--ln);border-radius:8px;padding:4px 12px 12px;margin:10px 0}
+.row b{display:block;margin-top:8px}
+.ex{font-size:.9rem;background:var(--bg);border-left:4px solid var(--ac2);padding:8px 12px;margin:10px 0;border-radius:0 6px 6px 0}
+.res{white-space:pre-wrap;font-size:.9rem;width:100%;min-height:200px}
+</style>
+</head>
+<body>
+<header><div class="w">
+<h1>Pelatihan SPMI untuk Sekolah Pengimbasan</h1>
+<p>Dari membaca data mutu sampai menyusun rencana perbaikan. Materi, kuis, dan Lembar Kerja (LK) ada dalam satu halaman.</p>
+</div></header>
+<nav><div class="w" role="tablist" id="tabs"></div></nav>
+<main><div class="w">
+
+<section id="beranda">
+<h2>Tujuan pelatihan</h2>
+<div class="card"><p style="margin-top:0">Setelah pelatihan, peserta mampu:</p>
+<ul>
+<li>menjelaskan SPMI dan perannya bagi sekolah;</li>
+<li>membaca data Rapor Pendidikan untuk memetakan mutu;</li>
+<li>menemukan akar masalah dan menetapkan prioritas;</li>
+<li>menyusun rencana pemenuhan mutu serta cara memantaunya.</li>
+</ul></div>
+<h2>Agenda dan progres</h2>
+<div class="card agenda" id="agenda"></div>
+<div class="bar"><i id="pbar"></i></div><p class="mu" id="ptxt" style="margin:0"></p>
+<p class="mu">Centang tiap sesi yang sudah selesai. Progres dan isian LK tersimpan di peramban Anda.</p>
+</section>
+
+<section id="materi">
+<h2>Apa itu SPMI?</h2>
+<div class="card">
+<p style="margin-top:0">Sistem Penjaminan Mutu Internal (SPMI) adalah kegiatan sekolah yang <b>sistematis dan berkelanjutan</b> untuk menjaga dan meningkatkan mutu layanan pendidikannya sendiri. Sekolah tidak menunggu pemeriksaan dari luar: sekolah memetakan, merencanakan, melaksanakan, dan mengevaluasi sendiri.</p>
+<p><b>Mengapa penting bagi sekolah pengimbasan?</b> Sekolah pengimbasan belajar dari praktik baik sekolah penggerak. SPMI membuat perbaikan itu terarah pada data, bukan sekadar meniru kegiatan.</p>
+<p style="margin-bottom:0"><b>Siapa terlibat?</b> Kepala sekolah memimpin. Tim penjaminan mutu sekolah, guru, tenaga kependidikan, komite, dan peserta didik ikut berperan sesuai tugasnya.</p>
+</div>
+<h2>Siapa anggota tim SPMI?</h2>
+<p class="mu">SPMI dijalankan oleh Tim Penjaminan Mutu Sekolah (TPMS) yang ditetapkan lewat SK kepala sekolah. Ketuk peran untuk melihat tugasnya.</p>
+<div class="cyc" id="tim"></div>
+<div class="card" id="tdet"></div>
+<div class="card"><label class="f" for="timisi" style="margin-top:0">Susunan TPMS di sekolah Anda</label>
+<textarea id="timisi" placeholder="Contoh: Penanggung jawab: Bu Sari (kepala sekolah); Ketua: Pak Budi (wakasek kurikulum); Sekretaris: ..."></textarea>
+<p class="mu" style="margin:6px 0 0;font-size:.9rem">Isian ikut masuk ke rekap di tab Lembar Kerja.</p></div>
+<h2>Siklus pemenuhan mutu</h2>
+<p class="mu">Ketuk tiap tahap untuk melihat kegiatan, hasil, dan LK yang dipakai.</p>
+<div class="cyc" id="cyc"></div>
+<div class="card" id="cdet"></div>
+<div class="ex">Catatan: sesuaikan istilah dan dokumen dengan regulasi serta petunjuk teknis terbaru dari Kemendikdasmen dan Dinas Pendidikan setempat.</div>
+</section>
+
+<section id="kuis">
+<h2>Kuis pemahaman</h2>
+<p class="mu">Pilih jawaban. Penjelasan muncul setelah Anda menjawab.</p>
+<div id="qs"></div>
+<div class="card" id="qres" hidden></div>
+</section>
+
+<section id="lk">
+<h2>Lembar Kerja (LK)</h2>
+<p class="mu">Isian tersimpan otomatis. Kerjakan berurutan, karena hasil LK 1 dipakai di LK 2, dan seterusnya.</p>
+<div class="sub" id="lksub"></div>
+<div id="lkbody"></div>
+<h3>Rekap isian</h3>
+<p class="mu">Gabungkan semua LK menjadi satu teks untuk ditempel ke dokumen atau dikirim ke fasilitator.</p>
+<button class="btn" id="rekap">Susun rekap</button>
+<button class="btn ghost" id="reset">Hapus semua isian</button>
+<div id="rekapbox" hidden>
+<textarea class="res" id="rekaptxt" readonly aria-label="Rekap isian LK"></textarea>
+<button class="btn" id="salin" style="margin-top:8px">Salin teks</button> <span class="mu" id="salinmsg"></span>
+</div>
+</section>
+
+</div></main>
+<script>
+var S={};try{S=JSON.parse(localStorage.getItem("spmi")||"{}")}catch(e){S={}}
+function save(){try{localStorage.setItem("spmi",JSON.stringify(S))}catch(e){}}
+function $(i){return document.getElementById(i)}
+function esc(t){var d=document.createElement("div");d.textContent=t;return d.innerHTML}
+
+/* Tab */
+var TABS=[["beranda","Beranda"],["materi","Materi"],["kuis","Kuis"],["lk","Lembar Kerja"]];
+TABS.forEach(function(t){var b=document.createElement("button");b.textContent=t[1];b.setAttribute("role","tab");b.dataset.t=t[0];b.onclick=function(){go(t[0])};$("tabs").appendChild(b)});
+function go(id){TABS.forEach(function(t){$(t[0]).classList.toggle("on",t[0]===id)});
+document.querySelectorAll("#tabs button").forEach(function(b){b.setAttribute("aria-selected",b.dataset.t===id)});window.scrollTo(0,0);
+try{history.replaceState(null,"","#"+id)}catch(e){}}
+
+/* Agenda */
+var AG=[["Pembukaan dan pengantar SPMI","30 menit"],["Mengenal tim penjaminan mutu sekolah (TPMS) dan pembagian perannya","30 menit"],["Pemetaan mutu dengan Rapor Pendidikan (LK 1)","90 menit"],["Identifikasi akar masalah dan prioritas (LK 2)","90 menit"],["Menyusun rencana pemenuhan mutu (LK 3)","120 menit"],["Monitoring, evaluasi, dan refleksi (LK 4)","60 menit"],["Presentasi dan umpan balik","60 menit"]];
+S.ag=S.ag||{};
+AG.forEach(function(a,i){var l=document.createElement("label"),c=document.createElement("input");c.type="checkbox";c.checked=!!S.ag[i];
+c.onchange=function(){S.ag[i]=c.checked;save();prog()};var s=document.createElement("span");s.innerHTML="<b>Sesi "+(i+1)+".</b> "+esc(a[0])+' <span class="mu">('+a[1]+")</span>";
+l.appendChild(c);l.appendChild(s);$("agenda").appendChild(l)});
+function prog(){var n=AG.filter(function(a,i){return S.ag[i]}).length;$("pbar").style.width=(n/AG.length*100)+"%";$("ptxt").textContent=n+" dari "+AG.length+" sesi selesai"}
+prog();
+
+/* Siklus */
+var CY=[
+{n:"Pemetaan mutu",s:"Di mana kita sekarang?",k:["Membaca capaian indikator di Rapor Pendidikan","Menandai indikator yang rendah atau menurun","Memilih beberapa indikator prioritas"],o:"Daftar indikator prioritas dan bukti pendukung",lk:1},
+{n:"Perencanaan",s:"Apa yang akan dibenahi?",k:["Mencari akar masalah dengan diskusi dan pertanyaan “mengapa” berulang","Menyusun rencana pemenuhan mutu: tujuan, kegiatan, penanggung jawab, waktu, dan biaya","Memasukkan rencana ke RKT dan RKAS"],o:"Rencana pemenuhan mutu (benahi)",lk:2},
+{n:"Pelaksanaan",s:"Jalankan rencana",k:["Melaksanakan kegiatan sesuai jadwal","Mengumpulkan bukti: foto, notulen, hasil kerja siswa, daftar hadir","Berbagi praktik baik dalam komunitas belajar"],o:"Kegiatan terlaksana dengan bukti terdokumentasi",lk:3},
+{n:"Evaluasi",s:"Apakah berhasil?",k:["Membandingkan hasil dengan indikator keberhasilan","Menggali kendala dan faktor pendukung","Merumuskan tindak lanjut"],o:"Laporan evaluasi dan refleksi",lk:4},
+{n:"Penetapan standar baru",s:"Naikkan targetnya",k:["Menetapkan capaian baru yang lebih tinggi","Menjadikan praktik yang berhasil sebagai kebiasaan sekolah","Memulai siklus berikutnya dari pemetaan mutu"],o:"Standar dan target mutu tahun berikutnya",lk:0}];
+var PR=[
+[['Kepala sekolah','menetapkan indikator prioritas bersama tim'],['Ketua tim','memimpin pembacaan Rapor Pendidikan'],['Guru','membawa data dan temuan dari kelas'],['Tenaga kependidikan','menyiapkan data pendukung'],['Peserta didik','menyampaikan pengalaman belajar dan suasana sekolah']],
+[['Kepala sekolah','mengarahkan dan memastikan rencana masuk RKT dan RKAS'],['Ketua tim','memfasilitasi analisis akar masalah'],['Sekretaris','mencatat hasil diskusi dan keputusan'],['Guru','mengusulkan kegiatan yang realistis'],['Tenaga kependidikan','menghitung kebutuhan sarana dan dana'],['Komite sekolah','memberi masukan dan dukungan']],
+[['Ketua tim','memantau jadwal dan kemajuan kegiatan'],['Sekretaris','mengarsipkan bukti pelaksanaan'],['Guru','melaksanakan kegiatan di pembelajaran'],['Tenaga kependidikan','mendukung administrasi dan sarana'],['Mitra pendamping','pendampingan dan berbagi praktik baik']],
+[['Kepala sekolah','memimpin refleksi hasil evaluasi'],['Ketua tim','memimpin evaluasi terhadap indikator keberhasilan'],['Sekretaris','menyusun laporan evaluasi'],['Komite sekolah','memberi umpan balik dari sisi orang tua'],['Peserta didik','memberi umpan balik atas kegiatan'],['Mitra pendamping','menguatkan refleksi dan tindak lanjut']],
+[['Kepala sekolah','menetapkan standar dan target baru'],['Ketua tim','merumuskan target bersama anggota'],['Guru','membiasakan praktik yang terbukti berhasil'],['Komite sekolah','mendukung standar baru']]];
+function rl(i){return '<h3>Siapa yang terlibat</h3><ul>'+PR[i].map(function(r){return '<li><b>'+esc(r[0])+':</b> '+esc(r[1])+'</li>'}).join('')+'</ul>'}
+function rt(n){var o='';PR.forEach(function(st,i){st.forEach(function(r){if(r[0]===n)o+='<li><b>Tahap '+(i+1)+' ('+esc(CY[i].n)+'):</b> '+esc(r[1])+'</li>'})});return o?'<h3>Perannya dalam siklus</h3><ul>'+o+'</ul>':''}
+var ci=-1;
+CY.forEach(function(c,i){var b=document.createElement("button");b.innerHTML=(i+1)+". "+c.n+"<small>"+c.s+"</small>";b.setAttribute("aria-pressed","false");b.onclick=function(){showC(i)};$("cyc").appendChild(b)});
+function showC(i){ci=i;var c=CY[i];document.querySelectorAll("#cyc button").forEach(function(b,j){b.setAttribute("aria-pressed",j===i)});
+$("cdet").innerHTML="<h3 style='margin-top:0'>"+(i+1)+". "+esc(c.n)+"</h3><ul>"+c.k.map(function(x){return"<li>"+esc(x)+"</li>"}).join("")+"</ul>"+rl(i)+"<p><b>Hasil:</b> "+esc(c.o)+"</p>"+(c.lk?'<span class="tag">LK '+c.lk+'</span> <button class="btn ghost" style="padding:4px 12px" onclick="openLK('+c.lk+')">Buka LK '+c.lk+"</button>":'<span class="mu">Tahap ini kembali ke pemetaan mutu pada siklus baru.</span>')}
+showC(0);
+
+/* Tim SPMI */
+var TM=[
+{n:"Kepala sekolah",s:"Penanggung jawab",k:["Memimpin dan menetapkan tim lewat SK","Memastikan hasil pemetaan menjadi prioritas sekolah","Memasukkan rencana ke RKT dan RKAS","Memimpin refleksi dan menetapkan standar baru"]},
+{n:"Ketua tim",s:"Biasanya wakil kepala sekolah",k:["Mengoordinasikan seluruh tahap siklus","Memimpin pembacaan Rapor Pendidikan bersama tim","Memantau kemajuan kegiatan dan melapor ke kepala sekolah"]},
+{n:"Sekretaris",s:"Pencatat dan pengarsip",k:["Membuat notulen dan jadwal pertemuan","Mengarsipkan bukti pelaksanaan","Menyusun draf laporan evaluasi"]},
+{n:"Guru",s:"Perwakilan jenjang atau mapel",k:["Membawa data dan masukan dari kelas","Melaksanakan kegiatan benahi di pembelajaran","Berbagi praktik baik dengan rekan guru"]},
+{n:"Tenaga kependidikan",s:"Data, sarana, dan anggaran",k:["Menyiapkan data pendukung (misalnya Dapodik)","Membantu penganggaran dan pengadaan","Mendukung administrasi dan dokumentasi"]},
+{n:"Komite sekolah",s:"Wakil orang tua dan masyarakat",k:["Memberi masukan dari sudut pandang orang tua","Mendukung dan ikut mengawasi pelaksanaan","Membantu menggalang dukungan masyarakat"]},
+{n:"Peserta didik",s:"Perwakilan, misalnya pengurus OSIS",k:["Menyampaikan pengalaman belajar dan suasana sekolah","Memberi umpan balik atas kegiatan yang dijalankan","Pelibatan disesuaikan dengan jenjang dan usia"]},
+{n:"Mitra pendamping",s:"Bukan anggota tetap",k:["Pengawas sekolah: pendampingan dan penguatan","Sekolah penggerak pengimbas: berbagi praktik baik","Dinas Pendidikan: kebijakan dan dukungan program"]}];
+TM.forEach(function(c,i){var b=document.createElement("button");b.innerHTML=esc(c.n)+"<small>"+esc(c.s)+"</small>";b.setAttribute("aria-pressed","false");b.onclick=function(){showT(i)};$("tim").appendChild(b)});
+function showT(i){var c=TM[i];document.querySelectorAll("#tim button").forEach(function(b,j){b.setAttribute("aria-pressed",j===i)});
+$("tdet").innerHTML="<h3 style='margin-top:0'>"+esc(c.n)+"</h3><ul>"+c.k.map(function(x){return"<li>"+esc(x)+"</li>"}).join("")+"</ul>"+rt(c.n)+(i===7?"":"<p class='mu' style='margin-bottom:0'>Jumlah anggota dan pembagian peran menyesuaikan ukuran sekolah, dan ditetapkan dengan SK kepala sekolah.</p>")}
+showT(0);
+$("timisi").value=S.tim||"";$("timisi").oninput=function(){S.tim=$("timisi").value;save()};
+
+/* Kuis */
+var Q=[
+{q:"Urutan siklus pemenuhan mutu yang tepat adalah…",o:["Pelaksanaan, pemetaan, evaluasi, perencanaan","Pemetaan, perencanaan, pelaksanaan, evaluasi, penetapan standar baru","Perencanaan, evaluasi, pemetaan, pelaksanaan","Evaluasi, pelaksanaan, penetapan standar, pemetaan"],a:1,e:"Siklus dimulai dari data (pemetaan), lalu direncanakan, dijalankan, dievaluasi, dan hasilnya menjadi standar baru."},
+{q:"Sumber data utama untuk memetakan mutu sekolah adalah…",o:["Pendapat kepala sekolah","Rapor Pendidikan","Jumlah kegiatan tahun lalu","Hasil lomba siswa"],a:1,e:"Rapor Pendidikan memberi capaian indikator yang bisa dibandingkan antarwaktu dan antarsekolah."},
+{q:"Manakah yang merupakan akar masalah, bukan gejala?",o:["Skor literasi rendah","Siswa sering tidak menyelesaikan bacaan","Guru belum punya strategi pembelajaran literasi dan tidak ada waktu berbagi praktik","Buku di perpustakaan sedikit"],a:2,e:"Akar masalah adalah penyebab terdalam yang bisa dibenahi sekolah. Pilihan lain adalah gejala atau akibat."},
+{q:"Rencana pemenuhan mutu sebaiknya dimasukkan ke dalam…",o:["RKT dan RKAS sekolah","Buku tamu sekolah","Laporan komite saja","Tidak perlu didokumentasikan"],a:0,e:"Agar terlaksana dan terbiayai, rencana harus menyatu dengan perencanaan dan penganggaran sekolah."},
+{q:"Indikator keberhasilan yang baik bersifat…",o:["Umum dan luas","Spesifik, terukur, dan punya batas waktu","Hanya berupa kesan","Ditentukan setelah kegiatan selesai"],a:1,e:"Contoh: “80% guru kelas 4–6 menerapkan strategi membaca terbimbing pada Desember.”"},
+{q:"Siapa yang bertanggung jawab menjalankan SPMI di sekolah?",o:["Hanya pengawas","Hanya tim penjaminan mutu","Seluruh warga sekolah, dipimpin kepala sekolah","Hanya dinas pendidikan"],a:2,e:"SPMI adalah kerja bersama. Kepala sekolah memimpin, dan semua warga sekolah punya peran."},
+{q:"Tugas utama sekretaris tim penjaminan mutu sekolah adalah…",o:["Menetapkan standar mutu","Membuat notulen, mengarsipkan bukti, dan menyusun draf laporan","Mengajar di semua kelas","Menilai kinerja kepala sekolah"],a:1,e:"Dokumentasi yang rapi membuat evaluasi dan tindak lanjut punya dasar bukti."},
+{q:"Pada tahap evaluasi, siapa yang tepat dimintai umpan balik selain guru?",o:["Hanya kepala sekolah","Peserta didik dan komite sekolah","Tidak perlu siapa pun","Hanya pihak luar sekolah"],a:1,e:"Siswa dan orang tua merasakan langsung dampak kegiatan, sehingga masukan mereka melengkapi data."},
+{q:"Hasil evaluasi menunjukkan kegiatan belum mencapai target. Langkah terbaik adalah…",o:["Menyimpan hasilnya agar tidak terlihat","Menggali kendala, lalu merumuskan tindak lanjut","Menghentikan seluruh kegiatan SPMI","Mencari satu guru untuk disalahkan"],a:1,e:"Evaluasi bertujuan belajar dan memperbaiki. Kendala dan faktor pendukung menjadi bahan tindak lanjut."},
+{q:"Mengapa perencanaan mutu harus berangkat dari data, bukan dari kegiatan favorit?",o:["Agar sekolah fokus pada kebutuhan yang terbukti","Agar laporan terlihat lebih tebal","Agar jumlah kegiatan makin banyak","Agar rapat cepat selesai"],a:0,e:"Data membantu sekolah memilih benahi yang paling berdampak, sehingga waktu dan dana tidak terbuang."}];
+var qd={};
+var OKM=["Benar! Anda memang jago mutu. 🎉","Tepat sekali! Tepuk tangan dulu. 👏","Yes! Kepala sekolah pasti bangga. 🌟","Mantap! Jawaban Anda seterang lampu kelas. 💡","Betul! Anda layak dapat stiker bintang. ⭐"];
+var NOM=["Waduh, jawabannya belok kiri. Rapor Pendidikan saja heran. 😅","Hampir! Tapi jawabannya hilang seperti sinyal di kelas paling ujung. 📶","Oops! Jawabanmu sedang istirahat di ruang guru. ☕","Aduh, sekretaris TPMS pun enggan mencatat yang ini. 📝","Salah, tapi tenang. Papan tulis juga dihapus berkali-kali. 🧽"];
+function pick(a){return a[Math.floor(Math.random()*a.length)]}
+Q.forEach(function(q,i){var d=document.createElement("div");d.className="card q";d.innerHTML="<b>"+(i+1)+". "+esc(q.q)+"</b>";
+q.o.forEach(function(t,j){var b=document.createElement("button");b.className="opt";b.textContent=t;b.onclick=function(){if(qd[i]!=null)return;qd[i]=j;
+d.querySelectorAll(".opt").forEach(function(x,k){if(k===q.a)x.classList.add("ok");else if(k===j)x.classList.add("no")});
+var f=document.createElement("p");f.className="fb";f.textContent=(j===q.a?pick(OKM):pick(NOM))+" "+q.e;d.appendChild(f);score()};d.appendChild(b)});
+$("qs").appendChild(d)});
+function score(){var n=Object.keys(qd).length;if(n<Q.length)return;var s=0;Q.forEach(function(q,i){if(qd[i]===q.a)s++});
+var r=$("qres");r.hidden=false;r.innerHTML="<b>Skor Anda: "+s+" dari "+Q.length+".</b> "+(s>=Q.length*0.7?"Pemahaman Anda sudah kuat. Lanjut ke LK. 🏅":"Tenang, pendekar mutu juga perlu latihan. Baca ulang bagian siklus di tab Materi, lalu coba lagi. 💪")+'<br><button class="btn ghost" style="margin-top:8px" id="ulang">Ulangi kuis</button>';
+$("ulang").onclick=function(){qd={};$("qs").innerHTML="";r.hidden=true;location.reload()}}
+
+/* LK */
+var LK=[
+{t:"LK 1. Pemetaan mutu",d:"Gunakan Rapor Pendidikan sekolah Anda. Pilih 3 indikator dengan capaian paling rendah atau menurun.",ex:"Contoh: Kemampuan literasi, capaian 48%, kategori merah, alasan prioritas: berdampak ke semua mata pelajaran.",rows:3,rl:"Indikator",f:["Nama indikator","Capaian (angka dan kategori warna)","Alasan menjadi prioritas","Bukti pendukung (data, observasi)"]},
+{t:"LK 2. Akar masalah",d:"Pilih satu indikator prioritas dari LK 1. Tanyakan “mengapa” berulang sampai ketemu penyebab yang bisa dibenahi sekolah.",ex:"Contoh: Literasi rendah → siswa jarang membaca teks utuh → pembelajaran berpusat pada LKS → guru belum terbiasa strategi membaca → belum ada waktu berbagi praktik antar guru.",f:["Indikator yang dianalisis","Masalah (gejala yang terlihat)","Mengapa 1","Mengapa 2","Mengapa 3","Mengapa 4","Akar masalah yang dipilih","Siapa yang terdampak dan bagaimana"]},
+{t:"LK 3. Rencana pemenuhan mutu",d:"Susun 3 kegiatan benahi untuk mengatasi akar masalah di LK 2.",ex:"Contoh: Komunitas belajar literasi, tiap Jumat 60 menit, PIC: wakil kurikulum, Agustus–November, dana BOS, indikator: 80% guru mencoba strategi membaca terbimbing.",rows:3,rl:"Kegiatan",f:["Nama kegiatan","Tujuan","Penanggung jawab (PIC), ambil dari susunan TPMS","Waktu pelaksanaan","Sumber daya dan dana","Indikator keberhasilan"]},
+{t:"LK 4. Monitoring, evaluasi, dan refleksi",d:"Isi setelah kegiatan berjalan, atau sebagai simulasi dengan contoh dari kegiatan LK 3.",ex:"Contoh: Terlaksana 8 dari 12 pertemuan. Kendala: jadwal bentrok. Tindak lanjut: pertemuan dipindah ke Rabu.",f:["Kegiatan yang dievaluasi","Apa yang sudah terlaksana (bukti)","Hasil dibanding indikator keberhasilan","Kendala","Faktor pendukung","Tindak lanjut dan target standar baru","Refleksi: satu hal yang akan kami ubah di sekolah"]}];
+var cur=0;
+LK.forEach(function(l,i){var b=document.createElement("button");b.textContent="LK "+(i+1);b.setAttribute("aria-pressed","false");b.onclick=function(){openLK(i+1,1)};$("lksub").appendChild(b)});
+function openLK(n,stay){cur=n-1;if(!stay)go("lk");document.querySelectorAll("#lksub button").forEach(function(b,j){b.setAttribute("aria-pressed",j===cur)});
+var l=LK[cur],h="<div class='card'><h3 style='margin-top:0'>"+esc(l.t)+"</h3><p>"+esc(l.d)+"</p>"+(n===3&&S.tim?"<div class='ex'>Susunan TPMS Anda: "+esc(S.tim)+"</div>":"")+"<div class='ex'>"+esc(l.ex)+"</div>";
+var rows=l.rows||1;
+for(var r=0;r<rows;r++){var k0="lk"+n+"_"+r;h+=rows>1?"<div class='row'><b>"+l.rl+" "+(r+1)+"</b>":"";
+l.f.forEach(function(f,j){var k=k0+"_"+j;h+="<label class='f' for='"+k+"'>"+esc(f)+"</label><textarea id='"+k+"' data-k='"+k+"'>"+esc(S[k]||"")+"</textarea>"});
+h+=rows>1?"</div>":""}
+h+="</div>";$("lkbody").innerHTML=h;
+$("lkbody").querySelectorAll("textarea").forEach(function(t){t.oninput=function(){S[t.dataset.k]=t.value;save()}})}
+openLK(1,1);
+
+function rekap(){var o="REKAP LK SPMI - SEKOLAH PENGIMBASAN\n\nSUSUNAN TPMS: "+(S.tim||"-")+"\n";LK.forEach(function(l,i){var n=i+1,rows=l.rows||1;o+="\n== "+l.t+" ==\n";
+for(var r=0;r<rows;r++){if(rows>1)o+="\n"+l.rl+" "+(r+1)+"\n";l.f.forEach(function(f,j){o+=f+": "+(S["lk"+n+"_"+r+"_"+j]||"-")+"\n"})}});return o}
+$("rekap").onclick=function(){$("rekapbox").hidden=false;$("rekaptxt").value=rekap()};
+$("salin").onclick=function(){var t=$("rekaptxt");t.select();var ok=false;try{ok=document.execCommand("copy")}catch(e){}
+if(!ok&&navigator.clipboard){navigator.clipboard.writeText(t.value).then(function(){$("salinmsg").textContent="Tersalin."},function(){$("salinmsg").textContent="Tekan dan tahan teks, lalu pilih Salin."});return}
+$("salinmsg").textContent=ok?"Tersalin.":"Tekan dan tahan teks, lalu pilih Salin."};
+$("reset").onclick=function(){if($("reset").dataset.s!=="1"){$("reset").dataset.s="1";$("reset").textContent="Ketuk lagi untuk menghapus";return}
+S={};save();location.reload()};
+
+var h=(location.hash||"").slice(1);go(TABS.some(function(t){return t[0]===h})?h:"beranda");
+</script>
+</body>
+</html>
